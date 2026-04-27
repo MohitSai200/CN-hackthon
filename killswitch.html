@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Secure Prompt Gateway</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: monospace;
+      background: #020617;
+      color: #e2e8f0;
+      display: flex;
+      height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 260px;
+      background: #0f172a;
+      border-right: 1px solid #1e293b;
+      padding: 20px;
+    }
+
+    .sidebar h2 {
+      font-size: 16px;
+      color: #22d3ee;
+      margin-bottom: 15px;
+    }
+
+    .sample {
+      display: block;
+      width: 100%;
+      margin-bottom: 10px;
+      padding: 10px;
+      background: #020617;
+      border: 1px solid #1e293b;
+      color: #94a3b8;
+      cursor: pointer;
+    }
+
+    .sample:hover {
+      background: #22d3ee;
+      color: black;
+    }
+
+    /* Main area */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+    }
+
+    .title {
+      font-size: 20px;
+      font-weight: bold;
+      color: #22d3ee;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 12px;
+      color: #64748b;
+      margin-bottom: 20px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 150px;
+      background: black;
+      color: #22d3ee;
+      border: 1px solid #22d3ee;
+      padding: 10px;
+      resize: none;
+    }
+
+    .controls {
+      margin-top: 10px;
+    }
+
+    button {
+      padding: 8px 14px;
+      margin-right: 10px;
+      background: transparent;
+      border: 1px solid #22d3ee;
+      color: #22d3ee;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #22d3ee;
+      color: black;
+    }
+
+    .output {
+      margin-top: 20px;
+      background: black;
+      border: 1px solid #1e293b;
+      padding: 15px;
+      min-height: 80px;
+      color: #38bdf8;
+    }
+
+    .status {
+      font-size: 11px;
+      margin-top: 10px;
+      color: #22c55e;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>Test Inputs</h2>
+
+    <button class="sample" onclick="loadSample('key')">API Key</button>
+    <button class="sample" onclick="loadSample('pii')">Email + Phone</button>
+    <button class="sample" onclick="loadSample('id')">PAN + Aadhaar</button>
+    <button class="sample" onclick="loadSample('secret')">Private Key</button>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+    <div class="title">Secure Prompt Gateway</div>
+    <div class="subtitle">Intercepting sensitive data before AI submission</div>
+
+    <textarea id="inputBox" placeholder="Enter your prompt here..."></textarea>
+
+    <div class="controls">
+      <button onclick="clearInput()">Clear</button>
+      <button onclick="submitPrompt()">Submit</button>
+    </div>
+
+    <div class="status">Status: Monitoring active</div>
+
+    <div class="output" id="outputBox">
+      No data submitted yet.
+    </div>
+  </div>
+
+<script>
+  const samples = {
+    key: "API KEY: sk-XXXX-123456789",
+    pii: "Email: user@test.com Phone: 9876543210",
+    id: "PAN: ABCDE1234F Aadhaar: 1234 5678 9012",
+    secret: "-----BEGIN PRIVATE KEY----- ABC123 -----END PRIVATE KEY-----"
+  };
+
+  function loadSample(type) {
+    document.getElementById("inputBox").value = samples[type];
+  }
+
+  function clearInput() {
+    document.getElementById("inputBox").value = "";
+  }
+
+  function submitPrompt() {
+    const value = document.getElementById("inputBox").value;
+    document.getElementById("outputBox").textContent = value || "(empty)";
+  }
+
+  // Enter key submit
+  document.getElementById("inputBox").addEventListener("keydown", function(e) {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      submitPrompt();
+    }
+  });
+</script>
+
+</body>
+</html>
